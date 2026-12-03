@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Profile Finder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+
+    <!-- Page heading -->
+    <header class="header">
+      <h1>GitHub Profile Finder</h1>
+      <p>Type a GitHub username to see their profile and latest repositories.</p>
+    </header>
+
+    <!-- Search form (we listen to the "submit" event on this form in script.js) -->
+    <form id="search-form" class="search-form">
+      <input
+        id="username-input"
+        type="text"
+        placeholder="e.g. torvalds"
+        autocomplete="off"
+        required
+      >
+      <button type="submit" class="search-btn">Search</button>
+    </form>
+
+    <!-- Recent searches (buttons are created from JavaScript) -->
+    <section id="recent-section" class="recent hidden">
+      <div class="recent-top">
+        <h2>Recent Searches</h2>
+        <button id="clear-btn" class="clear-btn" type="button">Clear History</button>
+      </div>
+      <div id="recent-list" class="recent-list"></div>
+    </section>
+
+    <!-- Loading message (shown only while fetching) -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <span>Fetching data from GitHub...</span>
+    </div>
+
+    <!-- Error banner (shown when user is not found or network fails) -->
+    <div id="error" class="error hidden"></div>
+
+    <!-- User profile card -->
+    <section id="profile" class="profile hidden">
+      <img id="avatar" class="avatar" src="" alt="Profile picture">
+
+      <div class="profile-info">
+        <h2 id="full-name"></h2>
+        <a id="user-link" class="user-link" href="#" target="_blank" rel="noopener"></a>
+        <p id="bio" class="bio"></p>
+        <p id="location" class="location"></p>
+
+        <div class="stats">
+          <div class="stat">
+            <span id="followers" class="stat-number">0</span>
+            <span class="stat-label">Followers</span>
+          </div>
+          <div class="stat">
+            <span id="following" class="stat-number">0</span>
+            <span class="stat-label">Following</span>
+          </div>
+          <div class="stat">
+            <span id="public-repos" class="stat-number">0</span>
+            <span class="stat-label">Public Repos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest repositories (cards are created from JavaScript) -->
+    <section id="repos-section" class="repos hidden">
+      <h2>Latest Repositories</h2>
+      <div id="repo-list" class="repo-list"></div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
